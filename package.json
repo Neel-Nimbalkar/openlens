@@ -1,0 +1,16 @@
+{
+  "name": "openlens",
+  "version": "1.0.0",
+  "description": "OpenLens — an open-source, Cluely-style desktop AI assistant overlay (Electron, MIT).",
+  "main": "src/main/main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "vitest run",
+    "check": "node --check src/main/main.js && node --check src/main/providers.js && node --check src/main/settings.js && node --check src/main/prompts.js && node --check src/preload/preload.js && echo 'syntax OK'"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "vitest": "^1.6.1"
+  }
+}

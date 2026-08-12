@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+  <title>OpenLens</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="notice" class="notice hidden">
+    <h2>Responsible use</h2>
+    <p>
+      OpenLens can see your screen and answer questions in real time. Do not use it
+      to cheat on exams, interviews, or assessments, to deceive others, or where
+      its use would violate rules, agreements, or law. You are responsible for how
+      you use it. This notice cannot be skipped.
+    </p>
+    <button id="notice-accept">I understand and accept</button>
+  </div>
+
+  <div id="app" class="app">
+    <header class="bar">
+      <span class="title">OpenLens</span>
+      <span id="demo-badge" class="badge hidden">demo</span>
+      <button id="btn-settings" title="Settings">⚙</button>
+      <button id="btn-close" title="Hide">✕</button>
+    </header>
+
+    <section id="settings" class="settings hidden">
+      <label>API key <input id="s-apiKey" type="password" /></label>
+      <label>Base URL <input id="s-baseUrl" type="text" /></label>
+      <label>Model <input id="s-model" type="text" /></label>
+      <label>Toggle hotkey <input id="s-hotkeyToggle" type="text" /></label>
+      <label>Ask hotkey <input id="s-hotkeyAsk" type="text" /></label>
+      <label>Transcription endpoint <input id="s-transcriptionEndpoint" type="text" /></label>
+      <label class="row"><input id="s-clickThrough" type="checkbox" /> Click-through mode</label>
+      <button id="s-save">Save</button>
+    </section>
+
+    <main id="chat" class="chat"></main>
+
+    <section class="meeting">
+      <button id="btn-notes">Summarise transcript…</button>
+      <input id="notes-file" type="file" accept=".txt,.md" class="hidden" />
+    </section>
+
+    <form id="ask-form" class="ask">
+      <label class="row"><input id="with-screen" type="checkbox" checked /> include screen</label>
+      <div class="ask-row">
+        <input id="ask-input" type="text" placeholder="Ask about your screen…" autocomplete="off" />
+        <button type="submit">Ask</button>
+      </div>
+    </form>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
